@@ -1,0 +1,884 @@
+[
+  {
+    "mode": "reservation",
+    "users": 50,
+    "stock": 25,
+    "rep": 1,
+    "prep_errors": [],
+    "start": {
+      "n": 50,
+      "mean_ms": 135.52,
+      "min_ms": 52.04,
+      "p50_ms": 141.254,
+      "p90_ms": 189.978,
+      "p95_ms": 211.4,
+      "p99_ms": 233.638,
+      "max_ms": 233.638
+    },
+    "pay": {
+      "n": 25,
+      "mean_ms": 104.473,
+      "min_ms": 44.248,
+      "p50_ms": 102.138,
+      "p90_ms": 164.109,
+      "p95_ms": 176.529,
+      "p99_ms": 192.716,
+      "max_ms": 192.716
+    },
+    "start_ok": 25,
+    "start_rejected": 25,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 25,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 25,
+      "RELEASED": 0
+    },
+    "orders_qty": 25,
+    "tickets": 25,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 50,
+    "stock": 25,
+    "rep": 2,
+    "prep_errors": [],
+    "start": {
+      "n": 50,
+      "mean_ms": 133.544,
+      "min_ms": 16.855,
+      "p50_ms": 121.035,
+      "p90_ms": 226.742,
+      "p95_ms": 245.426,
+      "p99_ms": 258.065,
+      "max_ms": 258.065
+    },
+    "pay": {
+      "n": 25,
+      "mean_ms": 135.755,
+      "min_ms": 28.108,
+      "p50_ms": 137.696,
+      "p90_ms": 218.304,
+      "p95_ms": 240.824,
+      "p99_ms": 270.168,
+      "max_ms": 270.168
+    },
+    "start_ok": 25,
+    "start_rejected": 25,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 25,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 25,
+      "RELEASED": 0
+    },
+    "orders_qty": 25,
+    "tickets": 25,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 50,
+    "stock": 25,
+    "rep": 3,
+    "prep_errors": [],
+    "start": {
+      "n": 50,
+      "mean_ms": 141.094,
+      "min_ms": 50.096,
+      "p50_ms": 130.465,
+      "p90_ms": 221.724,
+      "p95_ms": 245.082,
+      "p99_ms": 256.87,
+      "max_ms": 256.87
+    },
+    "pay": {
+      "n": 25,
+      "mean_ms": 99.186,
+      "min_ms": 31.338,
+      "p50_ms": 103.123,
+      "p90_ms": 156.311,
+      "p95_ms": 171.361,
+      "p99_ms": 175.875,
+      "max_ms": 175.875
+    },
+    "start_ok": 25,
+    "start_rejected": 25,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 25,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 25,
+      "RELEASED": 0
+    },
+    "orders_qty": 25,
+    "tickets": 25,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 100,
+    "stock": 50,
+    "rep": 1,
+    "prep_errors": [],
+    "start": {
+      "n": 100,
+      "mean_ms": 338.396,
+      "min_ms": 123.609,
+      "p50_ms": 350.522,
+      "p90_ms": 495.659,
+      "p95_ms": 520.175,
+      "p99_ms": 540.13,
+      "max_ms": 559.446
+    },
+    "pay": {
+      "n": 50,
+      "mean_ms": 199.713,
+      "min_ms": 36.423,
+      "p50_ms": 180.731,
+      "p90_ms": 332.421,
+      "p95_ms": 369.918,
+      "p99_ms": 400.699,
+      "max_ms": 400.699
+    },
+    "start_ok": 50,
+    "start_rejected": 50,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 50,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 50,
+      "RELEASED": 0
+    },
+    "orders_qty": 50,
+    "tickets": 50,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 100,
+    "stock": 50,
+    "rep": 2,
+    "prep_errors": [],
+    "start": {
+      "n": 100,
+      "mean_ms": 191.794,
+      "min_ms": 21.366,
+      "p50_ms": 188.616,
+      "p90_ms": 311.926,
+      "p95_ms": 342.467,
+      "p99_ms": 397.203,
+      "max_ms": 443.089
+    },
+    "pay": {
+      "n": 50,
+      "mean_ms": 185.448,
+      "min_ms": 36.389,
+      "p50_ms": 179.266,
+      "p90_ms": 299.851,
+      "p95_ms": 385.387,
+      "p99_ms": 423.566,
+      "max_ms": 423.566
+    },
+    "start_ok": 50,
+    "start_rejected": 50,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 50,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 50,
+      "RELEASED": 0
+    },
+    "orders_qty": 50,
+    "tickets": 50,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 100,
+    "stock": 50,
+    "rep": 3,
+    "prep_errors": [],
+    "start": {
+      "n": 100,
+      "mean_ms": 227.927,
+      "min_ms": 26.011,
+      "p50_ms": 230.225,
+      "p90_ms": 359.948,
+      "p95_ms": 409.608,
+      "p99_ms": 477.716,
+      "max_ms": 490.249
+    },
+    "pay": {
+      "n": 50,
+      "mean_ms": 198.042,
+      "min_ms": 38.425,
+      "p50_ms": 187.671,
+      "p90_ms": 333.282,
+      "p95_ms": 367.383,
+      "p99_ms": 425.833,
+      "max_ms": 425.833
+    },
+    "start_ok": 50,
+    "start_rejected": 50,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 50,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 50,
+      "RELEASED": 0
+    },
+    "orders_qty": 50,
+    "tickets": 50,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 200,
+    "stock": 100,
+    "rep": 1,
+    "prep_errors": [],
+    "start": {
+      "n": 200,
+      "mean_ms": 484.166,
+      "min_ms": 20.212,
+      "p50_ms": 475.381,
+      "p90_ms": 750.008,
+      "p95_ms": 851.315,
+      "p99_ms": 972.064,
+      "max_ms": 995.178
+    },
+    "pay": {
+      "n": 100,
+      "mean_ms": 461.789,
+      "min_ms": 28.079,
+      "p50_ms": 474.134,
+      "p90_ms": 727.21,
+      "p95_ms": 787.955,
+      "p99_ms": 886.846,
+      "max_ms": 913.386
+    },
+    "start_ok": 100,
+    "start_rejected": 100,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 100,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 100,
+      "RELEASED": 0
+    },
+    "orders_qty": 100,
+    "tickets": 100,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 200,
+    "stock": 100,
+    "rep": 2,
+    "prep_errors": [],
+    "start": {
+      "n": 200,
+      "mean_ms": 326.431,
+      "min_ms": 13.373,
+      "p50_ms": 411.012,
+      "p90_ms": 459.368,
+      "p95_ms": 462.902,
+      "p99_ms": 473.838,
+      "max_ms": 474.653
+    },
+    "pay": {
+      "n": 100,
+      "mean_ms": 361.541,
+      "min_ms": 58.34,
+      "p50_ms": 348.563,
+      "p90_ms": 580.454,
+      "p95_ms": 610.279,
+      "p99_ms": 725.421,
+      "max_ms": 740.102
+    },
+    "start_ok": 100,
+    "start_rejected": 100,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 100,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 100,
+      "RELEASED": 0
+    },
+    "orders_qty": 100,
+    "tickets": 100,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "reservation",
+    "users": 200,
+    "stock": 100,
+    "rep": 3,
+    "prep_errors": [],
+    "start": {
+      "n": 200,
+      "mean_ms": 436.441,
+      "min_ms": 34.083,
+      "p50_ms": 419.437,
+      "p90_ms": 702.317,
+      "p95_ms": 787.822,
+      "p99_ms": 938.091,
+      "max_ms": 983.922
+    },
+    "pay": {
+      "n": 100,
+      "mean_ms": 337.467,
+      "min_ms": 75.147,
+      "p50_ms": 340.871,
+      "p90_ms": 534.991,
+      "p95_ms": 566.006,
+      "p99_ms": 670.1,
+      "max_ms": 687.286
+    },
+    "start_ok": 100,
+    "start_rejected": 100,
+    "start_busy_retry_exhausted": 0,
+    "start_http_errors": 0,
+    "pay_ok": 100,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 100,
+      "RELEASED": 0
+    },
+    "orders_qty": 100,
+    "tickets": 100,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 50,
+    "stock": 25,
+    "rep": 1,
+    "prep_errors": [],
+    "start": {
+      "n": 50,
+      "mean_ms": 166.406,
+      "min_ms": 24.693,
+      "p50_ms": 185.237,
+      "p90_ms": 260.692,
+      "p95_ms": 267.514,
+      "p99_ms": 284.05,
+      "max_ms": 284.05
+    },
+    "pay": {
+      "n": 25,
+      "mean_ms": 116.416,
+      "min_ms": 29.107,
+      "p50_ms": 121.425,
+      "p90_ms": 176.541,
+      "p95_ms": 182.028,
+      "p99_ms": 187.238,
+      "max_ms": 187.238
+    },
+    "start_ok": 25,
+    "start_rejected": 25,
+    "start_busy_retry_exhausted": 4,
+    "start_http_errors": 0,
+    "pay_ok": 25,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 25,
+      "RELEASED": 0
+    },
+    "orders_qty": 25,
+    "tickets": 25,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 50,
+    "stock": 25,
+    "rep": 2,
+    "prep_errors": [],
+    "start": {
+      "n": 50,
+      "mean_ms": 165.414,
+      "min_ms": 53.773,
+      "p50_ms": 175.431,
+      "p90_ms": 245.193,
+      "p95_ms": 264.437,
+      "p99_ms": 270.815,
+      "max_ms": 270.815
+    },
+    "pay": {
+      "n": 25,
+      "mean_ms": 97.807,
+      "min_ms": 30.291,
+      "p50_ms": 103.138,
+      "p90_ms": 163.987,
+      "p95_ms": 170.212,
+      "p99_ms": 189.014,
+      "max_ms": 189.014
+    },
+    "start_ok": 25,
+    "start_rejected": 25,
+    "start_busy_retry_exhausted": 7,
+    "start_http_errors": 0,
+    "pay_ok": 25,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 25,
+      "RELEASED": 0
+    },
+    "orders_qty": 25,
+    "tickets": 25,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 50,
+    "stock": 25,
+    "rep": 3,
+    "prep_errors": [],
+    "start": {
+      "n": 50,
+      "mean_ms": 140.266,
+      "min_ms": 25.72,
+      "p50_ms": 140.164,
+      "p90_ms": 207.213,
+      "p95_ms": 245.087,
+      "p99_ms": 247.442,
+      "max_ms": 247.442
+    },
+    "pay": {
+      "n": 25,
+      "mean_ms": 113.979,
+      "min_ms": 39.395,
+      "p50_ms": 110.689,
+      "p90_ms": 171.399,
+      "p95_ms": 172.402,
+      "p99_ms": 210.52,
+      "max_ms": 210.52
+    },
+    "start_ok": 25,
+    "start_rejected": 25,
+    "start_busy_retry_exhausted": 4,
+    "start_http_errors": 0,
+    "pay_ok": 25,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 25,
+      "RELEASED": 0
+    },
+    "orders_qty": 25,
+    "tickets": 25,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 100,
+    "stock": 50,
+    "rep": 1,
+    "prep_errors": [],
+    "start": {
+      "n": 100,
+      "mean_ms": 341.507,
+      "min_ms": 37.268,
+      "p50_ms": 360.819,
+      "p90_ms": 496.317,
+      "p95_ms": 554.469,
+      "p99_ms": 589.794,
+      "max_ms": 635.174
+    },
+    "pay": {
+      "n": 50,
+      "mean_ms": 218.638,
+      "min_ms": 27.644,
+      "p50_ms": 209.564,
+      "p90_ms": 360.684,
+      "p95_ms": 384.233,
+      "p99_ms": 444.727,
+      "max_ms": 444.727
+    },
+    "start_ok": 50,
+    "start_rejected": 50,
+    "start_busy_retry_exhausted": 19,
+    "start_http_errors": 0,
+    "pay_ok": 50,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 50,
+      "RELEASED": 0
+    },
+    "orders_qty": 50,
+    "tickets": 50,
+    "invariant_ok": true,
+    "start_messages": [
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 100,
+    "stock": 50,
+    "rep": 2,
+    "prep_errors": [],
+    "start": {
+      "n": 100,
+      "mean_ms": 316.956,
+      "min_ms": 94.22,
+      "p50_ms": 319.76,
+      "p90_ms": 487.73,
+      "p95_ms": 536.885,
+      "p99_ms": 560.189,
+      "max_ms": 582.71
+    },
+    "pay": {
+      "n": 50,
+      "mean_ms": 228.025,
+      "min_ms": 75.343,
+      "p50_ms": 216.685,
+      "p90_ms": 384.501,
+      "p95_ms": 392.317,
+      "p99_ms": 464.726,
+      "max_ms": 464.726
+    },
+    "start_ok": 50,
+    "start_rejected": 50,
+    "start_busy_retry_exhausted": 13,
+    "start_http_errors": 0,
+    "pay_ok": 50,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 50,
+      "RELEASED": 0
+    },
+    "orders_qty": 50,
+    "tickets": 50,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 100,
+    "stock": 50,
+    "rep": 3,
+    "prep_errors": [],
+    "start": {
+      "n": 100,
+      "mean_ms": 238.607,
+      "min_ms": 44.686,
+      "p50_ms": 226.216,
+      "p90_ms": 384.639,
+      "p95_ms": 423.142,
+      "p99_ms": 443.089,
+      "max_ms": 467.245
+    },
+    "pay": {
+      "n": 50,
+      "mean_ms": 191.637,
+      "min_ms": 35.062,
+      "p50_ms": 164.949,
+      "p90_ms": 335.636,
+      "p95_ms": 357.016,
+      "p99_ms": 375.597,
+      "max_ms": 375.597
+    },
+    "start_ok": 50,
+    "start_rejected": 50,
+    "start_busy_retry_exhausted": 18,
+    "start_http_errors": 0,
+    "pay_ok": 50,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 50,
+      "RELEASED": 0
+    },
+    "orders_qty": 50,
+    "tickets": 50,
+    "invariant_ok": true,
+    "start_messages": [
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 200,
+    "stock": 100,
+    "rep": 1,
+    "prep_errors": [],
+    "start": {
+      "n": 200,
+      "mean_ms": 464.939,
+      "min_ms": 30.324,
+      "p50_ms": 505.893,
+      "p90_ms": 648.549,
+      "p95_ms": 664.877,
+      "p99_ms": 693.988,
+      "max_ms": 698.169
+    },
+    "pay": {
+      "n": 100,
+      "mean_ms": 421.21,
+      "min_ms": 127.935,
+      "p50_ms": 393.928,
+      "p90_ms": 714.593,
+      "p95_ms": 776.361,
+      "p99_ms": 796.781,
+      "max_ms": 869.237
+    },
+    "start_ok": 100,
+    "start_rejected": 100,
+    "start_busy_retry_exhausted": 32,
+    "start_http_errors": 0,
+    "pay_ok": 100,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 100,
+      "RELEASED": 0
+    },
+    "orders_qty": 100,
+    "tickets": 100,
+    "invariant_ok": true,
+    "start_messages": [
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 200,
+    "stock": 100,
+    "rep": 2,
+    "prep_errors": [],
+    "start": {
+      "n": 200,
+      "mean_ms": 538.096,
+      "min_ms": 16.541,
+      "p50_ms": 562.694,
+      "p90_ms": 841.925,
+      "p95_ms": 914.204,
+      "p99_ms": 984.981,
+      "max_ms": 1015.247
+    },
+    "pay": {
+      "n": 100,
+      "mean_ms": 364.473,
+      "min_ms": 97.401,
+      "p50_ms": 365.027,
+      "p90_ms": 592.713,
+      "p95_ms": 655.659,
+      "p99_ms": 763.861,
+      "max_ms": 790.309
+    },
+    "start_ok": 100,
+    "start_rejected": 100,
+    "start_busy_retry_exhausted": 38,
+    "start_http_errors": 0,
+    "pay_ok": 100,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 100,
+      "RELEASED": 0
+    },
+    "orders_qty": 100,
+    "tickets": 100,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi."
+    ]
+  },
+  {
+    "mode": "optimistic",
+    "users": 200,
+    "stock": 100,
+    "rep": 3,
+    "prep_errors": [],
+    "start": {
+      "n": 200,
+      "mean_ms": 571.327,
+      "min_ms": 28.085,
+      "p50_ms": 602.256,
+      "p90_ms": 915.884,
+      "p95_ms": 987.664,
+      "p99_ms": 1034.192,
+      "max_ms": 1108.127
+    },
+    "pay": {
+      "n": 100,
+      "mean_ms": 510.007,
+      "min_ms": 104.155,
+      "p50_ms": 516.012,
+      "p90_ms": 827.327,
+      "p95_ms": 897.801,
+      "p99_ms": 970.931,
+      "max_ms": 980.325
+    },
+    "start_ok": 100,
+    "start_rejected": 100,
+    "start_busy_retry_exhausted": 34,
+    "start_http_errors": 0,
+    "pay_ok": 100,
+    "pay_failed": 0,
+    "stock_final": 0,
+    "holds": {
+      "HOLD": 0,
+      "PAID": 100,
+      "RELEASED": 0
+    },
+    "orders_qty": 100,
+    "tickets": 100,
+    "invariant_ok": true,
+    "start_messages": [
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis.",
+      "Permintaan sedang padat. Silakan coba lagi.",
+      "Maaf, tiket sudah habis.",
+      "Maaf, tiket sudah habis."
+    ]
+  }
+]

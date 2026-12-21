@@ -1,0 +1,263 @@
+[
+  {
+    "mode": "sync",
+    "users": 20,
+    "delay_ms": 500,
+    "rep": 1,
+    "prep_hold": {
+      "n": 20,
+      "mean_ms": 9.625,
+      "min_ms": 5.964,
+      "p50_ms": 9.321,
+      "p90_ms": 11.486,
+      "p95_ms": 11.539,
+      "p99_ms": 14.791,
+      "max_ms": 14.791
+    },
+    "pay": {
+      "n": 20,
+      "mean_ms": 955.303,
+      "min_ms": 520.722,
+      "p50_ms": 1053.544,
+      "p90_ms": 1551.824,
+      "p95_ms": 1555.647,
+      "p99_ms": 1579.191,
+      "max_ms": 1579.191
+    },
+    "wall_s": 1.597,
+    "pay_ok": 20,
+    "pay_failed": 0,
+    "pay_errors": [],
+    "outbox_sent": 0,
+    "outbox_pending": 0,
+    "outbox_lag": {
+      "n": 0
+    },
+    "stock_final": 180,
+    "orders": 20,
+    "payments": 20,
+    "activity_logs": 20,
+    "invariant_ok": true
+  },
+  {
+    "mode": "sync",
+    "users": 20,
+    "delay_ms": 500,
+    "rep": 2,
+    "prep_hold": {
+      "n": 20,
+      "mean_ms": 9.808,
+      "min_ms": 6.093,
+      "p50_ms": 9.791,
+      "p90_ms": 12.019,
+      "p95_ms": 13.791,
+      "p99_ms": 14.149,
+      "max_ms": 14.149
+    },
+    "pay": {
+      "n": 20,
+      "mean_ms": 949.325,
+      "min_ms": 523.128,
+      "p50_ms": 1036.051,
+      "p90_ms": 1551.505,
+      "p95_ms": 1574.588,
+      "p99_ms": 1575.221,
+      "max_ms": 1575.221
+    },
+    "wall_s": 1.593,
+    "pay_ok": 20,
+    "pay_failed": 0,
+    "pay_errors": [],
+    "outbox_sent": 0,
+    "outbox_pending": 0,
+    "outbox_lag": {
+      "n": 0
+    },
+    "stock_final": 180,
+    "orders": 20,
+    "payments": 20,
+    "activity_logs": 20,
+    "invariant_ok": true
+  },
+  {
+    "mode": "sync",
+    "users": 20,
+    "delay_ms": 500,
+    "rep": 3,
+    "prep_hold": {
+      "n": 20,
+      "mean_ms": 10.275,
+      "min_ms": 6.493,
+      "p50_ms": 10.067,
+      "p90_ms": 13.666,
+      "p95_ms": 13.894,
+      "p99_ms": 15.433,
+      "max_ms": 15.433
+    },
+    "pay": {
+      "n": 20,
+      "mean_ms": 959.411,
+      "min_ms": 522.994,
+      "p50_ms": 1039.163,
+      "p90_ms": 1567.628,
+      "p95_ms": 1571.045,
+      "p99_ms": 1581.402,
+      "max_ms": 1581.402
+    },
+    "wall_s": 1.603,
+    "pay_ok": 20,
+    "pay_failed": 0,
+    "pay_errors": [],
+    "outbox_sent": 0,
+    "outbox_pending": 0,
+    "outbox_lag": {
+      "n": 0
+    },
+    "stock_final": 180,
+    "orders": 20,
+    "payments": 20,
+    "activity_logs": 20,
+    "invariant_ok": true
+  },
+  {
+    "mode": "outbox",
+    "users": 20,
+    "delay_ms": 500,
+    "rep": 1,
+    "prep_hold": {
+      "n": 20,
+      "mean_ms": 10.263,
+      "min_ms": 6.256,
+      "p50_ms": 9.594,
+      "p90_ms": 11.703,
+      "p95_ms": 12.308,
+      "p99_ms": 25.513,
+      "max_ms": 25.513
+    },
+    "pay": {
+      "n": 20,
+      "mean_ms": 109.437,
+      "min_ms": 22.641,
+      "p50_ms": 114.817,
+      "p90_ms": 163.349,
+      "p95_ms": 169.874,
+      "p99_ms": 184.518,
+      "max_ms": 184.518
+    },
+    "wall_s": 0.212,
+    "pay_ok": 20,
+    "pay_failed": 0,
+    "pay_errors": [],
+    "outbox_sent": 20,
+    "outbox_pending": 0,
+    "outbox_lag": {
+      "n": 20,
+      "mean_ms": 5241.415,
+      "min_ms": 532.608,
+      "p50_ms": 4983.947,
+      "p90_ms": 8980.621,
+      "p95_ms": 9476.85,
+      "p99_ms": 9974.561,
+      "max_ms": 9974.561
+    },
+    "stock_final": 180,
+    "orders": 20,
+    "payments": 20,
+    "activity_logs": 20,
+    "invariant_ok": true
+  },
+  {
+    "mode": "outbox",
+    "users": 20,
+    "delay_ms": 500,
+    "rep": 2,
+    "prep_hold": {
+      "n": 20,
+      "mean_ms": 9.496,
+      "min_ms": 6.41,
+      "p50_ms": 9.854,
+      "p90_ms": 10.578,
+      "p95_ms": 10.655,
+      "p99_ms": 11.424,
+      "max_ms": 11.424
+    },
+    "pay": {
+      "n": 20,
+      "mean_ms": 72.104,
+      "min_ms": 25.499,
+      "p50_ms": 68.794,
+      "p90_ms": 107.082,
+      "p95_ms": 118.14,
+      "p99_ms": 135.731,
+      "max_ms": 135.731
+    },
+    "wall_s": 0.167,
+    "pay_ok": 20,
+    "pay_failed": 0,
+    "pay_errors": [],
+    "outbox_sent": 20,
+    "outbox_pending": 0,
+    "outbox_lag": {
+      "n": 20,
+      "mean_ms": 5255.955,
+      "min_ms": 523.177,
+      "p50_ms": 5012.876,
+      "p90_ms": 8986.08,
+      "p95_ms": 9486.232,
+      "p99_ms": 9985.49,
+      "max_ms": 9985.49
+    },
+    "stock_final": 180,
+    "orders": 20,
+    "payments": 20,
+    "activity_logs": 20,
+    "invariant_ok": true
+  },
+  {
+    "mode": "outbox",
+    "users": 20,
+    "delay_ms": 500,
+    "rep": 3,
+    "prep_hold": {
+      "n": 20,
+      "mean_ms": 11.645,
+      "min_ms": 7.949,
+      "p50_ms": 10.232,
+      "p90_ms": 12.641,
+      "p95_ms": 19.88,
+      "p99_ms": 25.762,
+      "max_ms": 25.762
+    },
+    "pay": {
+      "n": 20,
+      "mean_ms": 122.657,
+      "min_ms": 31.27,
+      "p50_ms": 117.354,
+      "p90_ms": 193.064,
+      "p95_ms": 196.21,
+      "p99_ms": 216.194,
+      "max_ms": 216.194
+    },
+    "wall_s": 0.223,
+    "pay_ok": 20,
+    "pay_failed": 0,
+    "pay_errors": [],
+    "outbox_sent": 20,
+    "outbox_pending": 0,
+    "outbox_lag": {
+      "n": 20,
+      "mean_ms": 5236.267,
+      "min_ms": 548.2,
+      "p50_ms": 4989.554,
+      "p90_ms": 8950.714,
+      "p95_ms": 9454.54,
+      "p99_ms": 9948.254,
+      "max_ms": 9948.254
+    },
+    "stock_final": 180,
+    "orders": 20,
+    "payments": 20,
+    "activity_logs": 20,
+    "invariant_ok": true
+  }
+]
