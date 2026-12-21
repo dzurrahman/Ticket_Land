@@ -15,6 +15,7 @@ $schemaSql = file_get_contents(__DIR__ . '/schema.sql');
 if ($schemaSql === false) {
     throw new RuntimeException('Gagal membaca database/schema.sql');
 }
+$schemaSql = str_replace('db_ticketland', (string) $db['name'], $schemaSql);
 $pdo->exec($schemaSql);
 $pdo->exec('USE `' . $db['name'] . '`');
 
