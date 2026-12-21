@@ -20,6 +20,11 @@ class Mailer
      */
     public static function send(string $to, string $toName, string $subject, string $htmlBody, string $textBody = ''): bool
     {
+        $delayMs = max(0, (int) Env::get('EMAIL_DELAY_MS', '0'));
+        if ($delayMs > 0) {
+            usleep($delayMs * 1000);
+        }
+
         $host = Env::get('SMTP_HOST', 'smtp.gmail.com');
         $port = (int) Env::get('SMTP_PORT', '587');
         $secure = strtolower(Env::get('SMTP_SECURE', 'tls'));

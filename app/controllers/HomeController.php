@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Core\Database;
+use App\Core\Env;
 use App\Models\Category;
 use App\Models\Event;
 
@@ -65,6 +66,20 @@ class HomeController extends Controller
 
     public function eventsApi(): void
     {
+        $cacheEnabled = Env::get('CATALOG_CACHE', '0') === '1';
+        $cacheFile = Env::get('CATALOG_CACHE_FILE', sys_get_temp_dir() . '/ticketland_events_api.json');
+        $ttl = max(1, (int) Env::get('CATALOG_TTL', '30'));
+
+        if ($cacheEnabled && is_file($cacheFile) && (time() - (int) filemtime($cacheFile)) < $ttl) {
+            $cached = file_get_contents($cacheFile);
+            if ($cached !== false) {
+                header('Content-Type: application/json; charset=utf-8');
+                header('X-Catalog-Cache: HIT');
+                echo $cached;
+                return;
+            }
+        }
+
         $categoryModel = new Category();
         $eventModel = new Event();
 
@@ -83,11 +98,24 @@ class HomeController extends Controller
             }));
         }
 
-        $this->json([
+        $payload = [
             'ok'         => true,
             'categories' => $categoryModel->getAll(),
             'events'     => $events,
-        ]);
+        ];
+
+        if ($cacheEnabled) {
+            $json = json_encode($payload, JSON_UNESCAPED_UNICODE);
+            if ($json !== false) {
+                file_put_contents($cacheFile, $json, LOCK_EX);
+                header('Content-Type: application/json; charset=utf-8');
+                header('X-Catalog-Cache: MISS');
+                echo $json;
+                return;
+            }
+        }
+
+        $this->json($payload);
     }
 
     public function health(): void

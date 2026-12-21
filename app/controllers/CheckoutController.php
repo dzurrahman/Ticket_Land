@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Controller;
+use App\Core\Database;
+use App\Core\Env;
 use App\Models\ActivityLog;
 use App\Models\Order;
 
@@ -203,14 +205,33 @@ class CheckoutController extends Controller
         return null;
     }
 
+    private function enqueueInvoiceEmail(array $invoice): void
+    {
+        $db = Database::getInstance();
+        $stmt = $db->prepare(
+            'INSERT INTO email_outbox (order_id, recipient, subject, payload)
+             VALUES (:oid, :recipient, :subject, :payload)'
+        );
+        $stmt->execute([
+            ':oid'       => (int) $invoice['order_id'],
+            ':recipient' => (string) $invoice['pemesan']['email'],
+            ':subject'   => 'Ticket Land - Invoice ' . $invoice['nomor_invoice'] . ' - ' . $invoice['event_nama'],
+            ':payload'   => json_encode($invoice, JSON_UNESCAPED_UNICODE),
+        ]);
+    }
+
     private function respondPaidInvoice(array $invoice): void
     {
         $isReplay = !empty($invoice['idempotent_replay']);
         unset($invoice['idempotent_replay']);
 
         if (!$isReplay) {
-            // (5) Kirim email faktur / invoice resmi lewat Mailer (PHPMailer SMTP / fallback log)
-            \App\Core\Mailer::sendInvoiceEmail($invoice);
+            if (Env::get('EMAIL_MODE', 'sync') === 'outbox') {
+                $this->enqueueInvoiceEmail($invoice);
+            } else {
+                // (5) Kirim email faktur / invoice resmi lewat Mailer (PHPMailer SMTP / fallback log)
+                \App\Core\Mailer::sendInvoiceEmail($invoice);
+            }
 
             $pelakuLog = !empty($_SESSION['customer']['email']) ? (string) $_SESSION['customer']['email'] : 'tamu (' . $invoice['pemesan']['email'] . ')';
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Core\Env;
 use App\Core\Model;
 use RuntimeException;
 
@@ -182,6 +183,10 @@ class Order extends Model
             ];
         }
 
+        if (Env::get('HOLD_MODE', 'reservation') === 'optimistic') {
+            return $this->holdStockOptimistic($ticketCategoryId, $jumlah, $checkoutToken, $durationSeconds);
+        }
+
         $this->db->beginTransaction();
         try {
             // 0. Kunci baris kategori lebih dulu, lalu lepas hold kedaluwarsa.
@@ -317,6 +322,130 @@ class Order extends Model
             }
             throw $e;
         }
+    }
+
+    /**
+     * Varian eksperimen: optimistic concurrency control dengan kolom version.
+     * Hanya dipakai saat HOLD_MODE=optimistic; tidak menggantikan jalur default.
+     */
+    private function holdStockOptimistic(int $ticketCategoryId, int $jumlah, string $checkoutToken, int $durationSeconds = 600): array
+    {
+        $maxAttempts = 10;
+
+        for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
+            $this->db->beginTransaction();
+            try {
+                $stmt = $this->db->prepare(
+                    'SELECT tc.id, tc.event_id, tc.nama, tc.harga, tc.stok_sisa, tc.version,
+                            e.nama AS event_nama, e.kode AS event_kode, e.tanggal_label, e.jam_label,
+                            e.venue, e.kota, e.deleted_at, e.status AS event_status
+                     FROM ticket_categories tc
+                     JOIN events e ON e.id = tc.event_id
+                     WHERE tc.id = :id
+                     LIMIT 1'
+                );
+                $stmt->execute([':id' => $ticketCategoryId]);
+                $tc = $stmt->fetch();
+
+                if (!$tc || $tc['deleted_at'] !== null || $tc['event_status'] !== 'aktif') {
+                    $this->db->rollBack();
+                    return [
+                        'ok'      => false,
+                        'message' => 'Kategori tiket atau event tidak ditemukan.',
+                        'sisa'    => 0,
+                    ];
+                }
+
+                $stokSisa = (int) $tc['stok_sisa'];
+                if ($stokSisa < $jumlah) {
+                    $this->db->rollBack();
+                    return [
+                        'ok'      => false,
+                        'message' => $stokSisa <= 0 ? 'Maaf, tiket sudah habis.' : "Stok tersisa {$stokSisa} tiket.",
+                        'sisa'    => max(0, $stokSisa),
+                    ];
+                }
+
+                $stmtUpdate = $this->db->prepare(
+                    'UPDATE ticket_categories
+                     SET stok_sisa = stok_sisa - :jml1,
+                         version = version + 1,
+                         status = CASE WHEN (stok_sisa - :jml2) >= 1 THEN "On Sale" ELSE "Habis" END
+                     WHERE id = :id AND version = :ver AND stok_sisa >= :jml3'
+                );
+                $stmtUpdate->execute([
+                    ':jml1' => $jumlah,
+                    ':jml2' => $jumlah,
+                    ':id'   => $ticketCategoryId,
+                    ':ver'  => (int) $tc['version'],
+                    ':jml3' => $jumlah,
+                ]);
+
+                if ($stmtUpdate->rowCount() === 0) {
+                    $this->db->rollBack();
+                    usleep(random_int(500, 2500));
+                    continue;
+                }
+
+                $eventId = (int) $tc['event_id'];
+                $stokSisaBaru = $stokSisa - $jumlah;
+                $stmtExpires = $this->db->query(
+                    'SELECT DATE_ADD(NOW(), INTERVAL ' . max(1, $durationSeconds) . ' SECOND)'
+                );
+                $expiresAt = (string) $stmtExpires->fetchColumn();
+
+                $stmtHold = $this->db->prepare(
+                    'INSERT INTO stock_transactions (
+                        event_id, ticket_category_id, jenis, jumlah, sisa_sesudah,
+                        pelaku, catatan, order_id, checkout_token, status_hold, expires_at, waktu
+                     ) VALUES (
+                        :eid, :tcid, "HOLD", :jml, :sisa,
+                        "sistem", :catatan, NULL, :token, "HOLD", :exp, NOW()
+                     )'
+                );
+                $stmtHold->execute([
+                    ':eid'     => $eventId,
+                    ':tcid'    => $ticketCategoryId,
+                    ':jml'     => $jumlah,
+                    ':sisa'    => $stokSisaBaru,
+                    ':catatan' => 'Hold checkout OCC (' . substr($checkoutToken, 0, 8) . '...)',
+                    ':token'   => $checkoutToken,
+                    ':exp'     => $expiresAt,
+                ]);
+                $holdId = (int) $this->db->lastInsertId();
+                $this->db->commit();
+
+                return [
+                    'ok'                => true,
+                    'hold_id'           => $holdId,
+                    'ticket_category'   => [
+                        'id'        => (int) $tc['id'],
+                        'event_id'  => $eventId,
+                        'nama'      => $tc['nama'],
+                        'harga'     => (int) $tc['harga'],
+                        'stok_sisa' => $stokSisaBaru,
+                        'status'    => $stokSisaBaru >= 1 ? 'On Sale' : 'Habis',
+                    ],
+                    'jumlah'            => $jumlah,
+                    'checkout_token'    => $checkoutToken,
+                    'remaining_seconds' => $durationSeconds,
+                    'expires_at'        => strtotime($expiresAt),
+                    'occ_attempts'      => $attempt,
+                ];
+            } catch (\Throwable $e) {
+                if ($this->db->inTransaction()) {
+                    $this->db->rollBack();
+                }
+                throw $e;
+            }
+        }
+
+        return [
+            'ok'              => false,
+            'message'         => 'Permintaan sedang padat. Silakan coba lagi.',
+            'sisa'            => 0,
+            'retry_exhausted' => true,
+        ];
     }
 
     /**
